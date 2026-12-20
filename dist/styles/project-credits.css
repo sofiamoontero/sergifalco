@@ -297,10 +297,8 @@
 }
 @media (max-width: 640px) {
   .portfolio-project__poster-layout {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: clamp(.55rem, 3vw, 1rem);
   }
-  .portfolio-project__poster-layout .portfolio-project__artwork {
-    width: min(68%, 13rem);
-    justify-self: start;
-  }
+  .portfolio-project__poster-copy { overflow-wrap: anywhere; }
 }

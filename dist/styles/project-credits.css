@@ -270,3 +270,33 @@
 @media (max-width: 600px) {
   .portfolio-project .stills-gallery__row { grid-auto-columns: minmax(0, calc((100% - .8rem) / 3)); gap: .4rem; }
 }
+
+.portfolio-project__poster-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(1.15rem, 3.2vw, 3rem);
+}
+.portfolio-project__poster-layout .portfolio-project__artwork {
+  width: min(100%, 19rem);
+  margin: 0;
+}
+.portfolio-project__poster-layout .portfolio-project__artwork img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+}
+.portfolio-project__poster-copy { min-width: 0; }
+.portfolio-project__poster-copy .pt-blocks__h3[data-v-0f27b30d] {
+  margin: .85em 0 .22em;
+  font-size: inherit;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .portfolio-project__poster-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portfolio-project__poster-layout .portfolio-project__artwork {
+    width: min(68%, 13rem);
+  }
+}

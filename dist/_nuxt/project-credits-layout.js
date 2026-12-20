@@ -14,7 +14,7 @@ export default {
       const right = props.credits.slice(split);
 
       return element("section", { class: "project-sheet", lang: "es" }, [
-        component(PortableText, { class: "project-sheet__intro", blocks: props.intro }),
+        props.intro.length ? component(PortableText, { class: "project-sheet__intro", blocks: props.intro }) : null,
         component(PortableText, { class: "project-sheet__heading", blocks: props.credits.slice(0, 1) }),
         element("div", { class: "project-sheet__columns" }, [
           component(PortableText, { blocks: left }),

@@ -8,30 +8,39 @@ export default {
   props: ["title", "category", "date", "presentation", "blocks", "credits"],
   setup(props) {
     return () => {
-      const { genre, duration, status, stills, artwork } = props.presentation;
+      const { genre, duration, status, stills, artwork, layout } = props.presentation;
       const intro = props.blocks.filter(block => block._type === "block");
       const splitCredits = props.credits.some(block => block.startsCreditColumn);
       const metadata = [props.category, genre, duration].filter(Boolean);
 
-      return element("article", { class: "portfolio-project", lang: "es" }, [
-        artwork ? element("figure", { class: "portfolio-project__artwork" }, [
-          element("img", { src: artwork.src, alt: artwork.alt, decoding: "async" }),
-          element("figcaption", null, artwork.label),
-        ]) : null,
-        element("header", { class: "portfolio-project__header" }, [
-          element("div", { class: "portfolio-project__title-row" }, [
-            element("h2", { class: "portfolio-project__title" }, props.title),
-            props.date ? element("span", { class: "portfolio-project__year" }, props.date) : null,
-          ]),
-          element("ul", { class: "portfolio-project__metadata", "aria-label": "Datos del proyecto" },
-            metadata.map((value, index) => element("li", { key: value }, [
-              index > 0 ? element("span", { "aria-hidden": "true", class: "portfolio-project__metadata-separator" }, "·") : null,
-              value,
-            ]))),
+      const posterBesideIntro = layout === "poster-aside" && Boolean(artwork);
+      const artworkFigure = artwork ? element("figure", { class: "portfolio-project__artwork" }, [
+        element("img", { src: artwork.src, alt: artwork.alt, decoding: "async" }),
+        element("figcaption", null, artwork.label),
+      ]) : null;
+      const header = element("header", { class: "portfolio-project__header" }, [
+        element("div", { class: "portfolio-project__title-row" }, [
+          element("h2", { class: "portfolio-project__title" }, props.title),
+          props.date ? element("span", { class: "portfolio-project__year" }, props.date) : null,
         ]),
-        status ? element("p", { class: "portfolio-project__status" }, status) : null,
-        splitCredits ? component(ProjectCreditsLayout, { intro, credits: props.credits }) : [
-          intro.length ? component(PortableText, { class: "portfolio-project__intro", blocks: intro }) : null,
+        element("ul", { class: "portfolio-project__metadata", "aria-label": "Datos del proyecto" },
+          metadata.map((value, index) => element("li", { key: value }, [
+            index > 0 ? element("span", { "aria-hidden": "true", class: "portfolio-project__metadata-separator" }, "·") : null,
+            value,
+          ]))),
+      ]);
+      const statusText = status ? element("p", { class: "portfolio-project__status" }, status) : null;
+      const introText = intro.length ? component(PortableText, { class: "portfolio-project__intro", blocks: intro }) : null;
+
+      return element("article", { class: "portfolio-project", lang: "es" }, [
+        ...(posterBesideIntro ? [
+          element("div", { class: "portfolio-project__poster-layout" }, [
+            artworkFigure,
+            element("div", { class: "portfolio-project__poster-copy" }, [header, statusText, introText]),
+          ]),
+        ] : [artworkFigure, header, statusText]),
+        splitCredits ? component(ProjectCreditsLayout, { intro: posterBesideIntro ? [] : intro, credits: props.credits }) : [
+          posterBesideIntro ? null : introText,
           props.credits.length ? component(PortableText, { class: "portfolio-project__crew", blocks: props.credits }) : null,
         ],
         stills?.length ? component(StillsGallery, { stills }) : null,

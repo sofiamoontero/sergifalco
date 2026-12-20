@@ -3829,8 +3829,8 @@ void main() {
     outlineHalfHeight=Math.max(outlineHalfHeight,Math.abs(circle.y-blob.centerY)+visibleRadius);
   }
   const scale=Math.max(view.layoutScale||1,1e-6);
-  const sideInset=8/scale;
-  const verticalInset=(z.focusPlayerHeight*.5+8)/scale;
+  const sideInset=4/scale;
+  const verticalInset=(z.focusPlayerHeight*.35+6)/scale;
   const fitWidth=Math.max(view.halfW-sideInset,1)/outlineHalfWidth;
   const fitHeight=Math.max(view.halfH-verticalInset,1)/outlineHalfHeight;
   ki(blob,original);

@@ -94,6 +94,7 @@
 .portfolio-project__crew { margin-top: 1em; }
 .portfolio-project__crew h3, .portfolio-project__crew h4,
 .portfolio-project__stills h3 {
+  text-align: center;
   font-weight: 600;
   margin: .65em 0 .25em;
 }

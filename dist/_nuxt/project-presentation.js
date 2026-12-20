@@ -34,10 +34,10 @@ export default {
 
       return element("article", { class: "portfolio-project", lang: "es" }, [
         ...(posterBesideIntro ? [
-          header,
-          statusText,
+          ...(introText ? [header, statusText] : []),
           element("div", { class: "portfolio-project__poster-layout" }, [
-            element("div", { class: "portfolio-project__poster-copy" }, [introText]),
+            element("div", { class: "portfolio-project__poster-copy" },
+              introText ? [introText] : [header, statusText]),
             artworkFigure,
           ]),
         ] : [artworkFigure, header, statusText]),

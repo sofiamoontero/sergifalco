@@ -14,6 +14,10 @@ export default {
       const metadata = [props.category, genre, duration].filter(Boolean);
 
       return element("article", { class: "portfolio-project", lang: "es" }, [
+        artwork ? element("figure", { class: "portfolio-project__artwork" }, [
+          element("img", { src: artwork.src, alt: artwork.alt, decoding: "async" }),
+          element("figcaption", null, artwork.label),
+        ]) : null,
         element("header", { class: "portfolio-project__header" }, [
           element("div", { class: "portfolio-project__title-row" }, [
             element("h2", { class: "portfolio-project__title" }, props.title),
@@ -30,10 +34,6 @@ export default {
           intro.length ? component(PortableText, { class: "portfolio-project__intro", blocks: intro }) : null,
           props.credits.length ? component(PortableText, { class: "portfolio-project__crew", blocks: props.credits }) : null,
         ],
-        artwork ? element("section", { class: "portfolio-project__artwork" }, [
-          element("h3", null, artwork.label),
-          element("img", { src: artwork.src, alt: artwork.alt, loading: "lazy", decoding: "async" }),
-        ]) : null,
         stills?.length ? component(StillsGallery, { stills }) : null,
       ]);
     };

@@ -87,16 +87,28 @@
 .portfolio-project__intro { max-width: 70ch; }
 .portfolio-project__crew { margin-top: 1em; }
 .portfolio-project__crew h3, .portfolio-project__crew h4,
-.portfolio-project__stills h3, .portfolio-project__artwork h3 {
+.portfolio-project__stills h3 {
   font-weight: 600;
   margin: .65em 0 .25em;
 }
-.portfolio-project__artwork, .portfolio-project__stills { margin-top: 1.25em; }
+.portfolio-project__stills { margin-top: 1.25em; }
+.portfolio-project__artwork {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto clamp(.8rem, 3vh, 1.5rem);
+  text-align: center;
+}
 .portfolio-project__artwork img {
   display: block;
-  width: 100%;
-  height: auto;
-  margin: .35em 0;
+  width: auto;
+  max-width: min(100%, 7.5rem);
+  height: clamp(5.5rem, 15vh, 9.5rem);
+  object-fit: contain;
+  margin-inline: auto;
+}
+.portfolio-project__artwork figcaption {
+  margin-top: .2em;
+  font-size: .85em;
 }
 
 .stills-gallery__row {

@@ -273,12 +273,13 @@
 
 .portfolio-project__poster-layout {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
   align-items: start;
   gap: clamp(1.15rem, 3.2vw, 3rem);
 }
 .portfolio-project__poster-layout .portfolio-project__artwork {
   width: min(100%, 19rem);
+  justify-self: end;
   margin: 0;
 }
 .portfolio-project__poster-layout .portfolio-project__artwork img {
@@ -288,7 +289,9 @@
 }
 .portfolio-project__poster-copy { min-width: 0; }
 .portfolio-project__poster-copy .pt-blocks__h3[data-v-0f27b30d] {
-  margin: .85em 0 .22em;
+  margin: 1.1em 0 .25em;
+  padding-top: .5em;
+  border-top: 1px solid #d5d2ce;
   font-size: inherit;
   font-weight: 600;
 }
@@ -298,5 +301,6 @@
   }
   .portfolio-project__poster-layout .portfolio-project__artwork {
     width: min(68%, 13rem);
+    justify-self: start;
   }
 }

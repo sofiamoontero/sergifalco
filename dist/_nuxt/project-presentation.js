@@ -35,8 +35,8 @@ export default {
       return element("article", { class: "portfolio-project", lang: "es" }, [
         ...(posterBesideIntro ? [
           element("div", { class: "portfolio-project__poster-layout" }, [
-            artworkFigure,
             element("div", { class: "portfolio-project__poster-copy" }, [header, statusText, introText]),
+            artworkFigure,
           ]),
         ] : [artworkFigure, header, statusText]),
         splitCredits ? component(ProjectCreditsLayout, { intro: posterBesideIntro ? [] : intro, credits: props.credits }) : [

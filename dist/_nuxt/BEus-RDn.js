@@ -121,18 +121,31 @@ export default {
         }
         departments.at(-1).push(block);
       }
+      const totalLines = creditBlocks.length + departments.length;
+      let leftLines = 0;
+      let split = 1;
+      let bestDifference = Infinity;
+      for (let i = 1; i < departments.length; i++) {
+        leftLines += departments[i - 1].length + 1;
+        const difference = Math.abs(totalLines - 2 * leftLines);
+        if (difference < bestDifference) {
+          split = i;
+          bestDifference = difference;
+        }
+      }
+      const columns = [departments.slice(0, split), departments.slice(split)];
       return element("div", { class: "index-row__detail" }, [
         entry.status ? element("p", { class: "index-row__status" }, entry.status) : null,
         entry.info?.length ? component(PortableText, { blocks: entry.info }) : null,
         heading ? element("section", { class: "index-row__crew" }, [
           component(PortableText, { class: "index-row__crew-heading", blocks: [heading] }),
-          element("div", {
-            class: normalizeClass(["index-row__crew-lines", { "index-row__crew-lines--single": departments.length < 2 }]),
-          }, departments.map(department => component(PortableText, {
-            class: "index-row__crew-department",
-            key: department[0]._key,
-            blocks: department,
-          }))),
+          element("div", { class: "index-row__crew-lines" },
+            columns.map((column, i) => element("div", { class: "index-row__crew-column", key: i },
+              column.map(department => component(PortableText, {
+                class: "index-row__crew-department",
+                key: department[0]._key,
+                blocks: department,
+              }))))),
         ]) : null,
         entry.link ? element("a", { class: "index-row__more", href: entry.link,
           target: "_blank", rel: "noopener noreferrer" }, "Más información") : null,

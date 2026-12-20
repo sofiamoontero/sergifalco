@@ -25,3 +25,5 @@ cat media-parts/release-1Dyj1ixs4pBxPe5YmTuW-NGX7y0x1QZlD.png.part-* > dist/medi
 cat media-parts/release-a-sombra-da-ria-framed-1080.mp4.part-* > dist/media/a-sombra-da-ria-framed-1080.mp4
 cat media-parts/release-vaya-show-1080.mp4.part-* > dist/media/vaya-show-1080.mp4
 cat media-parts/release-vaya-show-preview-1080.mp4.part-* > dist/media/vaya-show-preview-1080.mp4
+cat media-parts/release-1nms1VT_ISXd4iyNLPHA4qmCa_PW5QaTv.png.part-* > dist/media/originales/mr-banana-frame-4-00094816.png
+cat media-parts/release-1nFaYYERmXxukyz6hNqslJDVL3oKP6zTn.png.part-* > dist/media/originales/daddy-evil-still-2-00361666.png

@@ -11,7 +11,7 @@
 }
 
 .project-sheet__heading {
-  margin: 1.2em 0 0.6em;
+  margin: 1.2em 0 1.15em;
   padding-top: 0.65em;
   border-top: 1px solid currentColor;
 }
@@ -308,4 +308,8 @@
     gap: clamp(.55rem, 3vw, 1rem);
   }
   .portfolio-project__poster-copy { overflow-wrap: anywhere; }
+}
+
+.portfolio-project__crew h3:first-child {
+  margin-bottom: 1.15em;
 }

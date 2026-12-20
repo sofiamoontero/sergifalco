@@ -331,21 +331,3 @@
 @media (max-width: 560px) {
   .project-sheet__columns--balanced { gap: .55rem; }
 }
-
-.blob-info.blob-info--uniform .portfolio-project {
-  box-sizing: border-box;
-  background: #f5f5f5;
-  color: #141414;
-  padding: clamp(.85rem, 2.4vw, 2.25rem);
-  border: 1px solid #dcd9d6;
-  border-radius: clamp(.95rem, 2.25vw, 2rem);
-  box-shadow: none;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 768px) {
-  .blob-scene .blob-info.blob-info--uniform {
-    padding-inline: clamp(.75rem, 4vw, 1.5rem);
-    overflow-x: visible;
-  }
-}

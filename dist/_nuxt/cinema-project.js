@@ -19,15 +19,18 @@ export default {
       onTouchmove: stop,
     }, [
       element("div", { class: "cinema-project__stage" }, [
-        props.stills?.length ? component(StillsGallery, { stills: props.stills }) : null,
         element("div", { class: "cinema-project__screen", ref: screen }, [
           !props.playing ? element("button", {
             type: "button", class: "cinema-project__play", "aria-label": "Reproducir vídeo",
             onClick: props.play,
           }, "Reproducir") : null,
         ]),
+        element("div", { class: "cinema-project__player" }, slots.player?.()),
       ]),
-      element("div", { class: "cinema-project__details" }, slots.default?.()),
+      element("div", { class: "cinema-project__details" }, [
+        ...(slots.default?.() ?? []),
+        props.stills?.length ? component(StillsGallery, { stills: props.stills }) : null,
+      ]),
     ]);
   },
 };

@@ -247,8 +247,23 @@
   z-index: 1;
   width: min(100%, calc(68svh * 16 / 9));
   aspect-ratio: 16 / 9;
-  margin: -.35rem auto 0;
+  --cinema-corner: clamp(1.05rem, 3.2vw, 3rem);
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: var(--cinema-corner) calc(var(--cinema-corner) * 1.18)
+    var(--cinema-corner) calc(var(--cinema-corner) * 1.18);
   background: #151515;
+}
+.cinema-project__player {
+  width: min(100%, calc(68svh * 16 / 9));
+  margin: .55rem auto 0;
+}
+.cinema-project__player .player-root:not(.player-root--fullscreen),
+.cinema-project__player .player-root:not(.player-root--fullscreen) .player-controls {
+  position: static;
+  inset: auto;
+  width: 100%;
+  transform: none;
 }
 .cinema-project__video {
   position: absolute !important;
@@ -273,7 +288,7 @@
   cursor: pointer;
 }
 .cinema-project__details { margin-block: clamp(2rem, 6vh, 4rem) 8rem; }
-.cinema-project .portfolio-project__stills { margin-top: 0; }
+.cinema-project .portfolio-project__stills { margin-top: clamp(1.4rem, 4vh, 3rem); }
 .cinema-project .stills-gallery__row {
   display: grid;
   grid-auto-flow: column;

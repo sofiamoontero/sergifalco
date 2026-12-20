@@ -314,25 +314,20 @@
   margin-bottom: 1.15em;
 }
 
-.project-sheet__artistic { max-width: 70ch; }
-.project-sheet__artistic h3, .project-sheet__artistic h4,
-.project-sheet__technical-heading h3 {
-  font-size: inherit;
-  font-weight: 600;
-}
-.project-sheet__artistic h4 { margin: .7em 0 .25em; }
-.project-sheet__technical-heading { margin: clamp(1.6rem, 3vw, 2.5rem) 0 .65em; }
-.project-sheet__columns--technical { align-items: stretch; }
-.project-sheet__technical-column {
+.project-sheet__columns--balanced { align-items: stretch; }
+.project-sheet__balanced-column {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
   gap: .75em;
 }
-.project-sheet__department {
-  break-inside: avoid;
+.project-sheet__department h3 {
+  font-size: inherit;
+  font-weight: 600;
+  margin-bottom: .35em;
 }
+.project-sheet__department--technical { padding-top: .9em; }
 @media (max-width: 560px) {
-  .project-sheet__columns--technical { gap: .55rem; }
+  .project-sheet__columns--balanced { gap: .55rem; }
 }

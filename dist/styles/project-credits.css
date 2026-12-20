@@ -225,3 +225,85 @@
     transform: none;
   }
 }
+
+.cinema-project {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #141414;
+  background: #f5f5f5;
+  scrollbar-width: thin;
+  touch-action: pan-y;
+}
+.cinema-project__stage, .cinema-project__details {
+  width: min(1120px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+.cinema-project__stage { padding-top: clamp(4.5rem, 9vh, 6rem); }
+.cinema-project__screen {
+  position: relative;
+  z-index: 1;
+  width: min(100%, calc(68svh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  margin: -.35rem auto 0;
+  background: #151515;
+}
+.cinema-project__video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: auto !important;
+  opacity: 1 !important;
+  object-fit: contain;
+}
+.cinema-project__play {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: .55em 1em;
+  border: 1px solid currentColor;
+  background: #151515b3;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.cinema-project__details { margin-block: clamp(2rem, 6vh, 4rem) 8rem; }
+.cinema-project .portfolio-project__stills { margin-top: 0; }
+.cinema-project .stills-gallery__row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, calc((100% - 1.4rem) / 3));
+  grid-template-columns: none;
+  gap: .7rem;
+  align-items: start;
+  overflow-x: auto;
+  margin: .35rem 0 .45rem;
+  padding-bottom: .35rem;
+  scrollbar-width: thin;
+}
+.cinema-project .stills-gallery__capsule {
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: transparent;
+  animation: none;
+  overflow: visible;
+}
+.cinema-project .stills-gallery__capsule img {
+  width: 100%;
+  height: auto;
+  max-height: clamp(5rem, 16vh, 10rem);
+  object-fit: contain;
+}
+.cinema-project .stills-viewer__image-area img {
+  max-width: 100%;
+  max-height: 100%;
+}
+@media (max-width: 600px) {
+  .cinema-project__stage, .cinema-project__details { width: calc(100% - 1.5rem); }
+  .cinema-project .stills-gallery__row { grid-auto-columns: minmax(0, calc((100% - .8rem) / 3)); gap: .4rem; }
+}

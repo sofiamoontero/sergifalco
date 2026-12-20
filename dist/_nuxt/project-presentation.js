@@ -1,4 +1,3 @@
-import StillsGallery from "./stills-gallery.js";
 import { a as element, b as component, s as normalizeClass } from "./DhhtxXwB.js";
 import { P as PortableText } from "./DqrhXEKv.js";
 import ProjectCreditsLayout from "./project-credits-layout.js";
@@ -8,7 +7,7 @@ export default {
   props: ["title", "category", "date", "presentation", "blocks", "credits"],
   setup(props) {
     return () => {
-      const { genre, duration, layout, status, stills, artwork } = props.presentation;
+      const { genre, duration, layout, status, artwork } = props.presentation;
       const intro = props.blocks.filter(block => block._type === "block");
       const splitCredits = props.credits.some(block => block.startsCreditColumn);
       const kind = element("p", { class: "portfolio-project__type" }, props.category);
@@ -34,7 +33,6 @@ export default {
           element("h3", null, artwork.label),
           element("img", { src: artwork.src, alt: artwork.alt, loading: "lazy", decoding: "async" }),
         ]) : null,
-        stills?.length ? component(StillsGallery, { stills }) : null,
       ]);
     };
   },

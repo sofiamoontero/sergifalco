@@ -313,3 +313,15 @@
 .portfolio-project__crew h3:first-child {
   margin-bottom: 1.15em;
 }
+
+.project-sheet__artistic { max-width: 70ch; }
+.project-sheet__artistic h3, .project-sheet__artistic h4,
+.project-sheet__technical-heading h3 {
+  font-size: inherit;
+  font-weight: 600;
+}
+.project-sheet__artistic h4 { margin: .7em 0 .25em; }
+.project-sheet__technical-heading { margin: clamp(1.6rem, 3vw, 2.5rem) 0 .65em; }
+@media (max-width: 560px) {
+  .project-sheet__columns--technical { grid-template-columns: minmax(0, 1fr); }
+}

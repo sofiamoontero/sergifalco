@@ -3,7 +3,6 @@ import {
   f as onMounted, h as onUnmounted, s as normalizeClass,
 } from "./DhhtxXwB.js";
 import { P as PortableText } from "./DqrhXEKv.js";
-import ProjectCreditsLayout from "./project-credits-layout.js";
 
 const spanishOrder = new Intl.Collator("es");
 const year = entry => (entry.date ?? "").slice(0, 4);
@@ -112,20 +111,29 @@ export default {
     }
 
     function detail(entry) {
-      const content = entry.credits?.some(block => block.startsCreditColumn)
-        ? component(ProjectCreditsLayout, { intro: entry.info, credits: entry.credits })
-        : [
-            entry.info?.length ? component(PortableText, { blocks: entry.info }) : null,
-            entry.credits?.length ? element("div", { class: "index-row__crew" }, [
-              component(PortableText, { blocks: entry.credits.slice(0, 1) }),
-              element("div", { class: "index-row__crew-lines" }, [
-                component(PortableText, { blocks: entry.credits.slice(1) }),
-              ]),
-            ]) : null,
-          ];
+      const [heading, ...creditBlocks] = entry.credits ?? [];
+      const departments = [];
+      for (const block of creditBlocks) {
+        const previous = departments.at(-1);
+        const followsSectionHeading = previous?.length === 1 && previous[0].style === "h2";
+        if (!previous || block.style === "h2" || (block.style === "h3" && !followsSectionHeading)) {
+          departments.push([]);
+        }
+        departments.at(-1).push(block);
+      }
       return element("div", { class: "index-row__detail" }, [
         entry.status ? element("p", { class: "index-row__status" }, entry.status) : null,
-        ...[content].flat(),
+        entry.info?.length ? component(PortableText, { blocks: entry.info }) : null,
+        heading ? element("section", { class: "index-row__crew" }, [
+          component(PortableText, { class: "index-row__crew-heading", blocks: [heading] }),
+          element("div", {
+            class: normalizeClass(["index-row__crew-lines", { "index-row__crew-lines--single": departments.length < 2 }]),
+          }, departments.map(department => component(PortableText, {
+            class: "index-row__crew-department",
+            key: department[0]._key,
+            blocks: department,
+          }))),
+        ]) : null,
         entry.link ? element("a", { class: "index-row__more", href: entry.link,
           target: "_blank", rel: "noopener noreferrer" }, "Más información") : null,
       ]);

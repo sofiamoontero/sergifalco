@@ -86,10 +86,24 @@
 .index-row__role { overflow-wrap: anywhere; }
 .index-row__mobile-meta { display: none; }
 .index-row__status { font-weight: 600; margin-bottom: .55em; }
-.index-row__crew { margin-top: 1em; }
+.index-row__crew-heading {
+  margin: 1.2em 0 1.15em;
+  padding-top: .65em;
+  border-top: 1px solid currentColor;
+}
 .index-row__crew h3, .index-row__crew h4 { font-size: inherit; font-weight: 600; }
-.index-row__crew h4 { break-after: avoid; margin-top: .7em; }
 .index-row__crew-lines { column-count: 2; column-gap: 2em; }
+.index-row__crew-lines--single { column-count: 1; }
+.index-row__crew-department {
+  display: inline-block;
+  vertical-align: top;
+  width: 100%;
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+  margin-bottom: .8em;
+}
+.index-row__crew-department :is(h3, h4) { margin: 0 0 .25em; }
+.index-row__crew-department .pt-blocks__p:not(:last-child) { margin-bottom: .2em; }
 .index-row__main:focus-visible, .index-table__sort:focus-visible,
 .index-role-filter__trigger:focus-visible, .index-role-filter__option:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
 @media (max-width: 880px) {

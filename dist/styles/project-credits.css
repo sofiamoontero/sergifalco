@@ -322,6 +322,17 @@
 }
 .project-sheet__artistic h4 { margin: .7em 0 .25em; }
 .project-sheet__technical-heading { margin: clamp(1.6rem, 3vw, 2.5rem) 0 .65em; }
+.project-sheet__columns--technical { align-items: stretch; }
+.project-sheet__technical-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  gap: .75em;
+}
+.project-sheet__department {
+  break-inside: avoid;
+}
 @media (max-width: 560px) {
-  .project-sheet__columns--technical { grid-template-columns: minmax(0, 1fr); }
+  .project-sheet__columns--technical { gap: .55rem; }
 }

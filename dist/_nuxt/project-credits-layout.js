@@ -1,6 +1,20 @@
 import { a as element, b as component } from "./DhhtxXwB.js";
 import { P as PortableText } from "./DqrhXEKv.js";
 
+function technicalColumn(blocks) {
+  const departments = [];
+  for (const block of blocks) {
+    if (block.style === "h3" || !departments.length) departments.push([]);
+    departments.at(-1).push(block);
+  }
+  return element("div", { class: "project-sheet__technical-column" },
+    departments.map(department => component(PortableText, {
+      key: department[0]._key,
+      class: "project-sheet__department",
+      blocks: department,
+    })));
+}
+
 export default {
   name: "ProjectCreditsLayout",
   props: {
@@ -25,10 +39,15 @@ export default {
           class: "project-sheet__technical-heading",
           blocks: props.credits.slice(technicalIndex, technicalIndex + 1),
         }) : null,
-        element("div", { class: technicalIndex > 0 ? "project-sheet__columns project-sheet__columns--technical" : "project-sheet__columns" }, [
-          component(PortableText, { blocks: left }),
-          component(PortableText, { blocks: right }),
-        ]),
+        technicalIndex > 0
+          ? element("div", { class: "project-sheet__columns project-sheet__columns--technical" }, [
+              technicalColumn(left),
+              technicalColumn(right),
+            ])
+          : element("div", { class: "project-sheet__columns" }, [
+              component(PortableText, { blocks: left }),
+              component(PortableText, { blocks: right }),
+            ]),
       ]);
     };
   },

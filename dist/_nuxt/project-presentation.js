@@ -1,5 +1,5 @@
 import StillsGallery from "./stills-gallery.js";
-import { a as element, b as component, s as normalizeClass } from "./DhhtxXwB.js";
+import { a as element, b as component } from "./DhhtxXwB.js";
 import { P as PortableText } from "./DqrhXEKv.js";
 import ProjectCreditsLayout from "./project-credits-layout.js";
 
@@ -8,22 +8,22 @@ export default {
   props: ["title", "category", "date", "presentation", "blocks", "credits"],
   setup(props) {
     return () => {
-      const { genre, duration, layout, status, stills, artwork } = props.presentation;
+      const { genre, duration, status, stills, artwork } = props.presentation;
       const intro = props.blocks.filter(block => block._type === "block");
       const splitCredits = props.credits.some(block => block.startsCreditColumn);
-      const kind = element("p", { class: "portfolio-project__type" }, props.category);
+      const metadata = [props.category, genre, duration].filter(Boolean);
 
       return element("article", { class: "portfolio-project", lang: "es" }, [
         element("header", { class: "portfolio-project__header" }, [
-          element("div", { class: normalizeClass(["portfolio-project__title-row", {
-            "portfolio-project__title-row--inline": layout === "inline",
-          }]) }, [
+          element("div", { class: "portfolio-project__title-row" }, [
             element("h2", { class: "portfolio-project__title" }, props.title),
-            kind,
+            props.date ? element("span", { class: "portfolio-project__year" }, props.date) : null,
           ]),
-          element("div", { class: "portfolio-project__metadata" }, [
-            ...[genre, duration, props.date].filter(Boolean).map(value => element("span", { key: value }, value)),
-          ]),
+          element("ul", { class: "portfolio-project__metadata", "aria-label": "Datos del proyecto" },
+            metadata.map((value, index) => element("li", { key: value }, [
+              index > 0 ? element("span", { "aria-hidden": "true", class: "portfolio-project__metadata-separator" }, "·") : null,
+              value,
+            ]))),
         ]),
         status ? element("p", { class: "portfolio-project__status" }, status) : null,
         splitCredits ? component(ProjectCreditsLayout, { intro, credits: props.credits }) : [

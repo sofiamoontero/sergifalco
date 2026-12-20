@@ -27,3 +27,4 @@ cat media-parts/release-vaya-show-1080.mp4.part-* > dist/media/vaya-show-1080.mp
 cat media-parts/release-vaya-show-preview-1080.mp4.part-* > dist/media/vaya-show-preview-1080.mp4
 cat media-parts/release-1nms1VT_ISXd4iyNLPHA4qmCa_PW5QaTv.png.part-* > dist/media/originales/mr-banana-frame-4-00094816.png
 cat media-parts/release-1nFaYYERmXxukyz6hNqslJDVL3oKP6zTn.png.part-* > dist/media/originales/daddy-evil-still-2-00361666.png
+cat media-parts/riverland-still-00008922.png.part-* > dist/media/originales/riverland-stills-docu-riv-2k24-00008922.png

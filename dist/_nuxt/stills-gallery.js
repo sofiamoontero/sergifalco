@@ -37,7 +37,6 @@ export default {
     return () => {
       const current = props.stills[active.value] ?? props.stills[0];
       return element("section", { class: "portfolio-project__stills" }, [
-        element("h3", null, "Stills"),
         element("div", { class: "stills-gallery__row" }, props.stills.map((still, index) =>
           element("button", {
             key: still.src, type: "button", class: "stills-gallery__capsule", 
@@ -45,6 +44,7 @@ export default {
             onClick: () => open(index),
           }, [element("img", { src: still.src, alt: "", loading: "lazy", decoding: "async" })])
         )),
+        element("h3", null, "Stills"),
         element("dialog", {
           ref: dialog, class: "stills-viewer", "aria-label": "Galería de fotogramas",
           onKeydown: handleKey, onWheel: event => event.stopPropagation(),
